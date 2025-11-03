@@ -1,0 +1,55 @@
+[project]
+name = "fastapi-app"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard]",
+    "sqlalchemy",
+    "pydantic-settings",
+    "passlib[bcrypt]",
+    "bcrypt>=4.0.0,<4.1.0",
+    "alembic",
+    "python-jose[cryptography]",
+    "typer",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app"]
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.3",
+]
+
+[project.scripts]
+dev = "app.cli.server:dev"
+start = "app.cli.server:start"
+migrate = "app.cli.migrate:migrate"
+revision = "app.cli.migrate:revision"
+downgrade = "app.cli.migrate:downgrade"
+grant-admin = "app.cli.manage_roles:grant_admin_cli"
+revoke-admin = "app.cli.manage_roles:revoke_admin_cli"
+
+
+
+[tool.ruff]
+target-version = "py311"
+line-length = 160
+extend-exclude = [
+    "alembic/versions",
+]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "N", "C4", "SIM", "RUF"]
+ignore = ["B008", "N818", "RUF001"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+

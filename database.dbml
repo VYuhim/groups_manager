@@ -1,0 +1,67 @@
+Table users {
+  id integer [primary key, increment]
+  email string [unique, not null, note: 'Уникальный email пользователя']
+  username string [unique, not null, note: 'Уникальное имя пользователя']
+  hashed_password string [not null, note: 'Хешированный пароль']
+  is_active boolean [default: true, note: 'Активен ли пользователь']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, note: 'Дата создания']
+  updated_at timestamp [note: 'Дата обновления']
+
+  indexes {
+    id
+    email [unique]
+    username [unique]
+  }
+}
+
+Table groups {
+  id integer [primary key, increment]
+  name string [unique, not null, note: 'Уникальное имя группы']
+  description string [note: 'Описание группы']
+  created_at timestamp [default: `CURRENT_TIMESTAMP`, note: 'Дата создания']
+  updated_at timestamp [note: 'Дата обновления']
+
+  indexes {
+    id
+    name [unique]
+  }
+}
+
+Table roles {
+  id integer [primary key, increment]
+  name string [unique, not null, note: 'Название роли']
+
+  indexes {
+    id
+    name [unique]
+  }
+}
+
+Table user_groups {
+  user_id integer [ref: > users.id, note: 'ID пользователя']
+  group_id integer [ref: > groups.id, note: 'ID группы']
+
+  indexes {
+    (user_id, group_id) [pk]
+  }
+}
+
+Table user_roles {
+  user_id integer [ref: > users.id, note: 'ID пользователя']
+  role_id integer [ref: > roles.id, note: 'ID роли']
+
+  indexes {
+    (user_id, role_id) [pk]
+  }
+}
+
+Table group_owners {
+  group_id integer [ref: > groups.id, note: 'ID группы']
+  user_id integer [ref: > users.id, note: 'ID владельца группы']
+  is_primary boolean [default: false, not null, note: 'Является ли владелец основным']
+
+  indexes {
+    (group_id, user_id) [pk]
+  }
+}
+
